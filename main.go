@@ -8,6 +8,7 @@ import (
 	"compress/bzip2"
 	"embed"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"io"
 	"net/http"
@@ -73,7 +74,14 @@ type Rand struct {
 // Markov is the markov state
 type Markov [4]byte
 
+var (
+	// FlagPrompt the prompt to use
+	FlagPrompt = flag.String("prompt", "God?", "the prompt to use")
+)
+
 func main() {
+	flag.Parse()
+
 	books := LoadBooks()
 	bible := books[0]
 
@@ -103,7 +111,7 @@ func main() {
 	}
 	fmt.Println(r)
 
-	context := []byte("God?")
+	context := []byte(*FlagPrompt)
 	state = Markov{}
 	for _, symbol := range context {
 		for i, next := range state {
